@@ -948,8 +948,8 @@ dependencies = [
  "bytes",
  "chrono",
  "futures-core",
- "libsql-sys 0.8.0",
- "libsql_replication 0.6.0",
+ "libsql-sys",
+ "libsql_replication",
  "metrics",
  "rand",
  "serde",
@@ -973,8 +973,8 @@ dependencies = [
  "bytes",
  "chrono",
  "clap 4.5.9",
- "libsql-rusqlite 0.33.0",
- "libsql-sys 0.8.0",
+ "libsql-rusqlite",
+ "libsql-sys",
  "tokio",
  "tracing",
  "tracing-subscriber",
@@ -3121,8 +3121,8 @@ dependencies = [
  "hyper-util",
  "libsql-hrana 0.2.0 (registry+https://github.com/rust-lang/crates.io-index)",
  "libsql-sqlite3-parser 0.13.0 (registry+https://github.com/rust-lang/crates.io-index)",
- "libsql-sys 0.8.0",
- "libsql_replication 0.6.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "libsql-sys",
+ "libsql_replication",
  "parking_lot",
  "pprof",
  "rand",
@@ -3170,16 +3170,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "libsql-ffi"
-version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5f2a50a585a1184a43621a9133b7702ba5cb7a87ca5e704056b19d8005de6faf"
-dependencies = [
- "bindgen 0.66.1",
- "cc",
-]
-
-[[package]]
 name = "libsql-hrana"
 version = "0.2.0"
 dependencies = [
@@ -3215,7 +3205,7 @@ dependencies = [
  "fallible-streaming-iterator",
  "hashlink",
  "lazy_static",
- "libsql-ffi 0.5.0",
+ "libsql-ffi",
  "regex",
  "serde_json",
  "smallvec",
@@ -3224,20 +3214,6 @@ dependencies = [
  "unicase",
  "url",
  "uuid",
-]
-
-[[package]]
-name = "libsql-rusqlite"
-version = "0.33.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ae65c66088dcd309abbd5617ae046abac2a2ee0a7fdada5127353bd68e0a27ea"
-dependencies = [
- "bitflags 2.13.2",
- "fallible-iterator 0.2.0",
- "fallible-streaming-iterator",
- "hashlink",
- "libsql-ffi 0.5.0 (registry+https://github.com/rust-lang/crates.io-index)",
- "smallvec",
 ]
 
 [[package]]
@@ -3287,12 +3263,12 @@ dependencies = [
  "libsql",
  "libsql-client",
  "libsql-hrana 0.2.0",
- "libsql-rusqlite 0.33.0",
+ "libsql-rusqlite",
  "libsql-sqlite3-parser 0.13.0",
  "libsql-storage",
- "libsql-sys 0.8.0",
+ "libsql-sys",
  "libsql-wal",
- "libsql_replication 0.6.0",
+ "libsql_replication",
  "md-5",
  "metrics",
  "metrics-exporter-prometheus",
@@ -3382,7 +3358,7 @@ dependencies = [
 name = "libsql-storage"
 version = "0.0.1"
 dependencies = [
- "libsql-sys 0.8.0",
+ "libsql-sys",
  "log",
  "parking_lot",
  "prost",
@@ -3422,22 +3398,8 @@ name = "libsql-sys"
 version = "0.8.0"
 dependencies = [
  "bytes",
- "libsql-ffi 0.5.0",
- "libsql-rusqlite 0.33.0",
- "once_cell",
- "tracing",
- "zerocopy",
-]
-
-[[package]]
-name = "libsql-sys"
-version = "0.8.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5c05b61c226781d6f5e26e3e7364617f19c0c1d5332035802e9229d6024cec05"
-dependencies = [
- "bytes",
- "libsql-ffi 0.5.0 (registry+https://github.com/rust-lang/crates.io-index)",
- "libsql-rusqlite 0.33.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "libsql-ffi",
+ "libsql-rusqlite",
  "once_cell",
  "tracing",
  "zerocopy",
@@ -3472,7 +3434,7 @@ dependencies = [
  "hyper 0.14.30",
  "inquire",
  "insta",
- "libsql-sys 0.8.0",
+ "libsql-sys",
  "nix 0.28.0",
  "once_cell",
  "parking_lot",
@@ -3527,8 +3489,8 @@ dependencies = [
  "bincode",
  "bytes",
  "cbc",
- "libsql-rusqlite 0.33.0",
- "libsql-sys 0.8.0",
+ "libsql-rusqlite",
+ "libsql-sys",
  "libsql-wal",
  "parking_lot",
  "prost",
@@ -3541,32 +3503,6 @@ dependencies = [
  "tokio-util",
  "tonic 0.11.0",
  "tonic-build 0.11.0",
- "tracing",
- "uuid",
- "zerocopy",
-]
-
-[[package]]
-name = "libsql_replication"
-version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9cf40c4c2c01462da758272976de0a23d19b4e9c714db08efecf262d896655b5"
-dependencies = [
- "aes",
- "async-stream",
- "async-trait",
- "bytes",
- "cbc",
- "libsql-rusqlite 0.33.0 (registry+https://github.com/rust-lang/crates.io-index)",
- "libsql-sys 0.8.0 (registry+https://github.com/rust-lang/crates.io-index)",
- "parking_lot",
- "prost",
- "serde",
- "thiserror",
- "tokio",
- "tokio-stream",
- "tokio-util",
- "tonic 0.11.0",
  "tracing",
  "uuid",
  "zerocopy",
